@@ -21,8 +21,6 @@ function link(label, value) {
   a.href = url.href;
   a.target = "_blank";
   a.rel = "noopener noreferrer";
-  const arrow = el("span", "", "↗"); arrow.setAttribute("aria-hidden", "true");
-  a.append(" ", arrow);
   return a;
 }
 function youtubeId(value) {
