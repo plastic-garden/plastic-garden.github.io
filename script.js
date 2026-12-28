@@ -35,19 +35,29 @@ function youtubeId(value) {
   }
   return /^[\w-]{11}$/.test(id || "") ? id : "";
 }
-function video(id, title) {
+function youtubePlaylistId(value) {
+  const url = safeUrl(value);
+  if (!url || !["youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com", "www.youtube-nocookie.com"].includes(url.hostname)) return "";
+  if (!["/playlist", "/embed/videoseries"].includes(url.pathname.replace(/\/$/, ""))) return "";
+  const id = url.searchParams.get("list") || "";
+  return /^[A-Za-z0-9_-]{2,150}$/.test(id) ? id : "";
+}
+function video(id, title, playlist = false) {
   const wrapper = el("div", "video");
   wrapper.dataset.videoId = id;
+  wrapper.dataset.playlist = String(playlist);
   wrapper.dataset.videoTitle = title;
   const button = el("button");
   button.type = "button";
   button.setAttribute("aria-label", title + " をYouTubeで再生");
   const icon = el("span", "play"); icon.setAttribute("aria-hidden", "true");
-  button.append(icon, el("span", "", "YouTube 動画を再生"), el("small", "", "クリックするとYouTubeに接続します"));
+  button.append(icon, el("span", "", playlist ? "YouTube アルバム・再生リストを再生" : "YouTube 動画を再生"), el("small", "", "クリックするとYouTubeに接続します"));
   button.addEventListener("click", () => {
     const frame = el("iframe");
     frame.title = title + " — YouTube";
-    frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
+    frame.src = playlist
+      ? "https://www.youtube-nocookie.com/embed/videoseries?listType=playlist&list=" + encodeURIComponent(id) + "&autoplay=1"
+      : "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
     frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     frame.allowFullscreen = true;
     frame.referrerPolicy = "strict-origin-when-cross-origin";
@@ -77,10 +87,12 @@ function renderWorks(target, items) {
     const metadata = [item.circle, item.album, item.credit].map(str).filter(Boolean).join(" / ");
     if (metadata) article.append(el("p","metadata",metadata));
     if (str(item.description)) article.append(el("p","description",str(item.description)));
-    const id = youtubeId(item.youtube);
-    if (id) article.append(video(id,str(item.title)));
+    const playlist = youtubePlaylistId(item.youtube);
+    const id = playlist || youtubeId(item.youtube);
+    if (id) article.append(video(id,str(item.title),Boolean(playlist)));
     const links = el("div","links");
-    if (id) links.append(link("YouTube", "https://www.youtube.com/watch?v=" + id));
+    if (playlist) links.append(link("YouTube（アルバム・再生リスト）", "https://www.youtube.com/playlist?list=" + encodeURIComponent(playlist)));
+    else if (id) links.append(link("YouTube", "https://www.youtube.com/watch?v=" + id));
     const primary = link(str(item.urlLabel) || "作品公式サイト",item.url);
     if (primary) links.append(primary);
     if (Array.isArray(item.links)) for (const itemLink of item.links) {
@@ -109,7 +121,7 @@ function renderWorks(target, items) {
       if (!expanded) {
         for (const wrapper of older.querySelectorAll(".video")) {
           if (wrapper.querySelector("iframe")) {
-            wrapper.replaceWith(video(wrapper.dataset.videoId, wrapper.dataset.videoTitle));
+            wrapper.replaceWith(video(wrapper.dataset.videoId, wrapper.dataset.videoTitle, wrapper.dataset.playlist === "true"));
           }
         }
       }
