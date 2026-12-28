@@ -1,4 +1,53 @@
 {
-  "lyrics": [],
+  "lyrics": [
+    {
+      "title": "tr.02「君の瞳に恋してる！」",
+      "date": "2016-04",
+      "circle": "ピコミール",
+      "album": "Super Sonic Girl",
+      "credit": "作詞",
+      "description": "",
+      "youtube": "https://www.youtube.com/watch?v=7ClfKNDL-p4&list=OLAK5uy_mG90UK-7NTU9erBBIlnOFiGrGpu7vs8WA&index=2",
+      "url": "https://nanosizemir.com/cdp03/index.html",
+      "urlLabel": "特設サイト",
+      "links": []
+    },
+    {
+      "title": "tr.01「JETCOASTER-B∞GIE」",
+      "date": "2014-10",
+      "circle": "ちびっこフォーク",
+      "album": "Imagine Pleasure",
+      "credit": "作詞",
+      "description": "",
+      "youtube": "",
+      "url": "",
+      "urlLabel": "",
+      "links": []
+    },
+    {
+      "title": "tr.01「Dreaming Bride！」",
+      "date": "20114-08",
+      "circle": "七色ビタミン",
+      "album": "Dreaming Bride！",
+      "credit": "作詞",
+      "description": "",
+      "youtube": "",
+      "url": "",
+      "urlLabel": "",
+      "links": []
+    },
+    {
+      "title": "tr.02「星巡りのワルツ」、tr.03「しすたぁ☆かりきゅれーしょん」",
+      "date": "2012-10",
+      "circle": "depra*etude",
+      "album": "HEROINES",
+      "credit": "作詞",
+      "description": "",
+      "youtube": "",
+      "url": "",
+      "urlLabel": "",
+      "links": []
+    }
+  ],
   "other": []
 }

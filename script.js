@@ -142,8 +142,21 @@ function renderProfile(data) {
     links.append(el("span","",str(data.emailDisplay)));
     if (str(data.emailNote)) links.append(el("span","email-note",str(data.emailNote)));
   }
-  for (const [label,value] of [["お問い合わせフォーム",data.formUrl],["X",data.xUrl]]) {
-    const a = link(label,value); if (a) links.append(a);
+ const form = link("お問い合わせフォーム", data.formUrl);
+  if (form) links.append(form);
+
+  const x = safeUrl(data.xUrl);
+  if (x) {
+    const profile = ["x.com", "www.x.com", "twitter.com", "www.twitter.com", "mobile.twitter.com"].includes(x.hostname)
+      ? /^\/([A-Za-z0-9_]{1,15})\/?$/.exec(x.pathname) : null;
+    const reserved = ["home", "explore", "search", "i", "intent", "share", "settings", "messages", "notifications", "login", "signup", "compose", "hashtag"];
+    if (profile && !reserved.includes(profile[1].toLowerCase())) {
+      const row = el("span");
+      row.append(el("strong", "", "X"), "　", link("@" + profile[1], x.href));
+      links.append(row);
+    } else {
+      links.append(link("X", x.href));
+    }
   }
   if (links.childElementCount) {
     $("contact").hidden = false;
