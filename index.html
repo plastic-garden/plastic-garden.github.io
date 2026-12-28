@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plastic Garden — 作詞と制作活動の記録。">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Plastic Garden | Lyrics &amp; Works</title>
+  <link rel="icon" href="assets/flower.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header id="top" class="site-header">
+    <div class="brand">
+      <button class="flower-toggle" type="button" aria-label="花の回転を停止" aria-pressed="false"><img src="assets/flower.svg" width="62" height="62" alt=""></button>
+      <h1><img src="assets/logo.svg" alt="Plastic Garden"></h1>
+      <p class="tagline">LYRICS &amp; WORKS</p>
+      <p id="intro" class="intro"></p>
+    </div>
+    <nav class="site-nav" aria-label="ページ内ナビゲーション">
+      <ul>
+        <li><a href="#lyrics-section">Lyrics</a></li>
+        <li><a href="#other-section">Other Works</a></li>
+        <li id="contact-nav" hidden><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <noscript><p class="notice">作品一覧を表示するにはJavaScriptを有効にしてください。</p></noscript>
+    <section id="lyrics-section" class="works-section" aria-labelledby="lyrics-title">
+      <div class="section-heading"><h2 id="lyrics-title">Lyrics<span class="dot" aria-hidden="true"></span></h2><span>作詞作品</span></div>
+      <div id="lyrics" aria-live="polite"><p class="notice">読み込み中…</p></div>
+    </section>
+    <section id="other-section" class="works-section" aria-labelledby="other-title">
+      <div class="section-heading"><h2 id="other-title">Other Works<span class="dot" aria-hidden="true"></span></h2><span>その他の制作</span></div>
+      <div id="other" aria-live="polite"><p class="notice">読み込み中…</p></div>
+    </section>
+    <section id="contact" class="works-section contact" aria-labelledby="contact-title" hidden>
+      <div class="section-heading"><h2 id="contact-title">Contact<span class="dot" aria-hidden="true"></span></h2><span>お問い合わせ</span></div>
+      <p id="contact-text"></p>
+      <div id="contact-links"></div>
+    </section>
+  </main>
+  <footer><img width="24" height="24" src="assets/flower.svg" alt=""><small>© Plastic Garden</small></footer>
+</body>
+</html>

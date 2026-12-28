@@ -1,0 +1,176 @@
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LYRICS_VISIBLE_COUNT = 5;
+const str = (value) => typeof value === "string" ? value.trim() : "";
+function el(tag, className, value) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (value) node.textContent = value;
+  return node;
+}
+function safeUrl(value) {
+  try {
+    const url = new URL(str(value));
+    return url.protocol === "https:" && !url.username && !url.password ? url : null;
+  } catch { return null; }
+}
+function link(label, value) {
+  const url = safeUrl(value);
+  if (!url) return null;
+  const a = el("a", "", label);
+  a.href = url.href;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  const arrow = el("span", "", "↗"); arrow.setAttribute("aria-hidden", "true");
+  a.append(" ", arrow);
+  return a;
+}
+function youtubeId(value) {
+  const raw = str(value);
+  if (/^[\w-]{11}$/.test(raw)) return raw;
+  const url = safeUrl(raw);
+  if (!url) return "";
+  let id = "";
+  if (url.hostname === "youtu.be") id = url.pathname.split("/")[1];
+  if (["www.youtube.com", "youtube.com", "m.youtube.com", "www.youtube-nocookie.com"].includes(url.hostname)) {
+    id = url.pathname === "/watch" ? url.searchParams.get("v") : /^\/(?:embed|shorts|live)\/([\w-]{11})\/?$/.exec(url.pathname)?.[1];
+  }
+  return /^[\w-]{11}$/.test(id || "") ? id : "";
+}
+function video(id, title) {
+  const wrapper = el("div", "video");
+  wrapper.dataset.videoId = id;
+  wrapper.dataset.videoTitle = title;
+  const button = el("button");
+  button.type = "button";
+  button.setAttribute("aria-label", title + " をYouTubeで再生");
+  const icon = el("span", "play"); icon.setAttribute("aria-hidden", "true");
+  button.append(icon, el("span", "", "YouTube 動画を再生"), el("small", "", "クリックするとYouTubeに接続します"));
+  button.addEventListener("click", () => {
+    const frame = el("iframe");
+    frame.title = title + " — YouTube";
+    frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    wrapper.replaceChildren(frame);
+    frame.focus();
+  });
+  wrapper.append(button);
+  return wrapper;
+}
+function renderWorks(target, items) {
+  const container = $(target);
+  container.replaceChildren();
+  const sorted = (Array.isArray(items) ? items : []).filter(item => item && str(item.title))
+    .sort((a,b) => str(b.date).localeCompare(str(a.date)));
+  if (!sorted.length) { container.append(el("p","notice","掲載作品は準備中です。")); return; }
+  const hasMore = target === "lyrics" && sorted.length > LYRICS_VISIBLE_COUNT;
+  const older = hasMore ? el("div", "older-works") : null;
+  if (older) { older.id = "lyrics-older"; older.hidden = true; }
+  for (const [index, item] of sorted.entries()) {
+    const article = el("article","work");
+    if (str(item.date)) {
+      const date = el("time","",str(item.date).replaceAll("-", "."));
+      if (/^\d{4}-\d{2}-\d{2}$/.test(item.date)) date.dateTime = item.date;
+      article.append(date);
+    }
+    article.append(el("h3","",str(item.title)));
+    const metadata = [item.circle, item.album, item.credit].map(str).filter(Boolean).join(" / ");
+    if (metadata) article.append(el("p","metadata",metadata));
+    if (str(item.description)) article.append(el("p","description",str(item.description)));
+    const id = youtubeId(item.youtube);
+    if (id) article.append(video(id,str(item.title)));
+    const links = el("div","links");
+    if (id) links.append(link("YouTube", "https://www.youtube.com/watch?v=" + id));
+    const primary = link(str(item.urlLabel) || "作品公式サイト",item.url);
+    if (primary) links.append(primary);
+    if (Array.isArray(item.links)) for (const itemLink of item.links) {
+      const a = itemLink && link(str(itemLink.label) || "作品詳細",itemLink.url); if (a) links.append(a);
+    }
+    if (links.childElementCount) article.append(links);
+    const destination = older && index >= LYRICS_VISIBLE_COUNT ? older : container;
+    destination.append(article);
+  }
+  if (older) {
+    const remaining = sorted.length - LYRICS_VISIBLE_COUNT;
+    const controls = el("div", "more-controls");
+    const toggle = el("button", "more-toggle");
+    toggle.type = "button";
+    toggle.setAttribute("aria-controls", older.id);
+    const label = el("span", "more-label", "View More");
+    const count = el("span", "more-count", "（残り" + remaining + "件）");
+    const chevron = el("span", "more-chevron");
+    chevron.setAttribute("aria-hidden", "true");
+    toggle.append(label, count, chevron);
+    function update(expanded) {
+      older.hidden = !expanded;
+      toggle.setAttribute("aria-expanded", String(expanded));
+      label.textContent = expanded ? "View Less" : "View More";
+      count.hidden = expanded;
+      if (!expanded) {
+        for (const wrapper of older.querySelectorAll(".video")) {
+          if (wrapper.querySelector("iframe")) {
+            wrapper.replaceWith(video(wrapper.dataset.videoId, wrapper.dataset.videoTitle));
+          }
+        }
+      }
+    }
+    update(false);
+    toggle.addEventListener("click", () => {
+      const expanded = toggle.getAttribute("aria-expanded") === "true";
+      update(!expanded);
+      if (expanded) toggle.scrollIntoView({block:"nearest", behavior:"auto"});
+      else {
+        const heading = older.querySelector("h3");
+        if (heading) {
+          heading.tabIndex = -1;
+          heading.focus({preventScroll:true});
+          heading.scrollIntoView({block:"nearest", behavior:"auto"});
+        }
+      }
+    });
+    controls.append(toggle);
+    container.append(older, controls);
+  }
+}
+function renderProfile(data) {
+  $("intro").textContent = str(data.intro);
+  $("contact-text").textContent = str(data.contactText);
+  const links = $("contact-links");
+  if (str(data.emailDisplay)) {
+    links.append(el("span","",str(data.emailDisplay)));
+    if (str(data.emailNote)) links.append(el("span","email-note",str(data.emailNote)));
+  }
+  for (const [label,value] of [["お問い合わせフォーム",data.formUrl],["X",data.xUrl]]) {
+    const a = link(label,value); if (a) links.append(a);
+  }
+  if (links.childElementCount) {
+    $("contact").hidden = false;
+    $("contact-nav").hidden = false;
+  }
+}
+async function readJson(name) {
+  const response = await fetch(name,{credentials:"same-origin"});
+  if (!response.ok) throw Error(name + ": " + response.status);
+  return response.json();
+}
+readJson("works.json").then(data => {
+  renderWorks("lyrics",data.lyrics);
+  renderWorks("other",data.other);
+}).catch(() => {
+  for (const id of ["lyrics","other"]) $(id).replaceChildren(el("p","notice","作品情報を読み込めませんでした。再読み込みしてください。"));
+});
+readJson("profile.json").then(renderProfile).catch(() => {});
+const flower = document.querySelector(".flower-toggle");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+function syncMotion() {
+  flower.disabled = reduced.matches;
+  flower.setAttribute("aria-label", reduced.matches ? "花の回転は停止しています" : flower.getAttribute("aria-pressed") === "true" ? "花の回転を再開" : "花の回転を停止");
+}
+flower.addEventListener("click", () => {
+  flower.setAttribute("aria-pressed", String(flower.getAttribute("aria-pressed") !== "true"));
+  syncMotion();
+});
+reduced.addEventListener("change",syncMotion);
+syncMotion();
