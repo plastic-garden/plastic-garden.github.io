@@ -1,2 +1,2 @@
-# plasticgarden.hub.github.io
+# plasticgarden
 Plastic Garden - Lyrics &amp; Works Archive
