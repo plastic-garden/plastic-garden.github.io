@@ -215,6 +215,7 @@ function renderProfile(data) {
   if (links.childElementCount) {
     $("contact").hidden = false;
     $("contact-nav").hidden = false;
+    $("fixed-contact-nav").hidden = false;
   }
 }
 async function readJson(name) {
@@ -242,3 +243,34 @@ flower.addEventListener("click", () => {
 });
 reduced.addEventListener("change",syncMotion);
 syncMotion();
+
+// Keep the original header in the document flow to avoid layout jumps.
+const originalNav = document.querySelector(".site-nav");
+const fixedNav = $("fixed-nav");
+const backToTop = $("back-to-top");
+let scrollFrame = null;
+function syncFloatingControls() {
+  scrollFrame = null;
+  const pastNav = originalNav.getBoundingClientRect().bottom <= 0;
+  fixedNav.classList.toggle("is-visible", pastNav);
+  backToTop.classList.toggle("is-visible", pastNav);
+}
+function scheduleFloatingControls() {
+  if (scrollFrame === null) scrollFrame = requestAnimationFrame(syncFloatingControls);
+}
+window.addEventListener("scroll", scheduleFloatingControls, {passive:true});
+window.addEventListener("resize", scheduleFloatingControls);
+window.addEventListener("pageshow", scheduleFloatingControls);
+if ("ResizeObserver" in window) {
+  const headerObserver = new ResizeObserver(scheduleFloatingControls);
+  headerObserver.observe($("top"));
+}
+backToTop.addEventListener("click", event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  $("top").focus({preventScroll:true});
+  // Remove an old section hash without adding an unnecessary history entry.
+  if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+  window.scrollTo({top:0, behavior:reduced.matches ? "instant" : "smooth"});
+});
+syncFloatingControls();

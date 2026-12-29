@@ -12,7 +12,7 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header id="top" class="site-header">
+  <header id="top" class="site-header" tabindex="-1">
     <div class="brand">
       <button class="flower-toggle" type="button" aria-label="花の回転を停止" aria-pressed="false"><img src="assets/flower.svg" width="62" height="62" alt=""></button>
       <h1><img src="assets/logo.svg" alt="Plastic Garden"></h1>
@@ -28,6 +28,14 @@
       </ul>
     </nav>
   </header>
+  <nav id="fixed-nav" class="fixed-nav" aria-label="固定ページ内ナビゲーション">
+    <ul>
+      <li><a href="#lyrics-section">Lyrics</a></li>
+      <li><a href="#releases-section">Discography</a></li>
+      <li><a href="#other-section">Other Works</a></li>
+      <li id="fixed-contact-nav" hidden><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
   <main>
     <noscript><p class="notice">作品一覧を表示するにはJavaScriptを有効にしてください。</p></noscript>
     <section id="lyrics-section" class="works-section" aria-labelledby="lyrics-title">
@@ -48,6 +56,10 @@
       <div id="contact-links"></div>
     </section>
   </main>
+  <a id="back-to-top" class="back-to-top" href="#top" aria-label="ページの先頭へ戻る">
+    <img src="assets/flower.svg" width="48" height="48" alt="">
+    <span class="top-chevron" aria-hidden="true"></span>
+  </a>
   <footer><img width="24" height="24" src="assets/flower.svg" alt=""><small>© Plastic Garden</small></footer>
 </body>
 </html>
