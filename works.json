@@ -1,14 +1,74 @@
 {
   "lyrics": [
     {
-      "title": "メモリースケープ",
-      "date": "2023-04",
-      "circle": "priere*（如月梢）",
+      "title": "カナエルカグラ",
+      "date": "2026-12",
+      "circle": "Magi×TeN(仲村芽衣子&ちな)",
       "album": "",
       "credit": "作詞",
-      "description": "tr.03「ポラリスに約束」（DLシングル再録）",
-      "youtube": "https://www.youtube.com/watch?v=oBTqvW8D5ek",
-      "url": "https://memoryscape.tumblr.com/",
+      "description": "tr.03「Dreaming Bride! ～Magi×TeN ver.～」（再録）",
+      "youtube": "https://www.youtube.com/watch?v=GkosviEQPe4",
+      "url": "https://nakamurameiko.net/magixten/mgtn0003/",
+      "urlLabel": "特設サイト",
+      "links": []
+    },
+    {
+      "title": "Crush on ×××",
+      "date": "2026-06",
+      "circle": "ボカデュオ2026　チーム「Crush on ×××」",
+      "album": "",
+      "credit": "作詞",
+      "description": "Original MV「Crush on ×××」",
+      "youtube": "https://www.youtube.com/watch?v=awdKBnitCKs",
+      "url": "",
+      "urlLabel": "",
+      "links": []
+    },
+    {
+      "title": "空色ステップ",
+      "date": "2026-04",
+      "circle": "Angelicca",
+      "album": "",
+      "credit": "作詞",
+      "description": "tr.14「Dialogue」",
+      "youtube": "https://www.youtube.com/watch?v=364Jrwih6h0",
+      "url": "https://angelicca-sorairo.tumblr.com/",
+      "urlLabel": "特設サイト",
+      "links": []
+    },
+    {
+      "title": "Emotions",
+      "date": "2025-10",
+      "circle": "Angelicca",
+      "album": "",
+      "credit": "作詞",
+      "description": "tr.02「泣きっ面にスコール(ナツメイツキVer.)」（ナツメイツキ版再録）",
+      "youtube": "https://www.youtube.com/watch?v=fNHEcpCW488",
+      "url": "https://angelicca-emotions.tumblr.com/",
+      "urlLabel": "特設サイト",
+      "links": []
+    },
+    {
+      "title": "Velocity",
+      "date": "2025-04",
+      "circle": "Angelicca",
+      "album": "",
+      "credit": "作詞",
+      "description": "tr.03「Midnight Mirage」",
+      "youtube": "https://www.youtube.com/watch?v=-R4utMphdqY",
+      "url": "https://angelicca-velocity.tumblr.com/",
+      "urlLabel": "特設サイト",
+      "links": []
+    },
+    {
+      "title": "Dear, My Days!",
+      "date": "2023-10",
+      "circle": "confetto（ななひら）",
+      "album": "",
+      "credit": "作詞協力",
+      "description": "tr.05「Cheerful Days」",
+      "youtube": "https://www.youtube.com/watch?v=_3_umE85Msg",
+      "url": "https://nanahira.jp/dear_my_days/",
       "urlLabel": "特設サイト",
       "links": []
     },
@@ -469,16 +529,140 @@
       "date": "2014-04-27",
       "circle": "denpa*garden",
       "tracks": [
-        "早く二次元になりたい！",
-        "アンチヒロイズム宣言",
-        "早く二次元になりたい！（off vocal）",
-        "アンチヒロイズム宣言（off vocal）"
+        {
+          "title": "早く二次元になりたい！",
+          "credit": "作編曲：塚越雄一朗 (NanosizeMir) "
+        },
+        {
+          "title": "アンチヒロイズム宣言",
+          "credit": "作編曲：ニゴロウ"
+        },
+        {
+          "title": "早く二次元になりたい！（Off Vocal）"
+        },
+        {
+          "title": "アンチヒロイズム宣言（Off Vocal）"
+        }
+      ],
+      "staff": [
+        {
+          "role": "Produce",
+          "name": "denpa*garden（ほのか＆らいね）"
+        },
+        {
+          "role": "Vocal",
+          "name": "denpa*garden"
+        },
+        {
+          "role": "Music and Arrange",
+          "name": "塚越雄一朗（NanosizeMir）（tr.1）\nニゴロウ（tr.2）"
+        },
+        {
+          "role": "Guitar",
+          "name": "塚越雄一朗 (NanosizeMir) (Tr.01)"
+        },
+        {
+          "role": "Actor",
+          "name": "日暮惣太（tr.01）"
+        },
+        {
+          "role": "Lyrics",
+          "name": "らいね"
+        },
+        {
+          "role": "Illust＆Design",
+          "name": "ひよ"
+        },
+        {
+          "role": "Mastering",
+          "name": "ニゴロウ"
+        },
+        {
+          "role": "Recording Engineer",
+          "name": "くど / 大原薫"
+        },
+        {
+          "role": "Recording",
+          "name": "PixelbeeStudio"
+        }
       ]
     },
     {
       "title": "Parallel Honey～キミに届ける恋のウタ！～",
       "date": "2013-10",
-      "circle": "PlasticGarden*"
+      "circle": "PlasticGarden*",
+      "tracks": [
+        {
+          "title": "プラネットガール",
+          "credit": "作編曲：しの / 歌：ほのか"
+        },
+        {
+          "title": "guilty pleasure～わかっちゃいるけどやめられないキミ～",
+          "credit": "作編曲：Aintops / 歌：小鳥遊まこ"
+        },
+        {
+          "title": "トキメキ・OSHINOBI・プリンセス",
+          "credit": "作編曲：ニゴロウ / 歌：くろねこ"
+        },
+        {
+          "title": "Sunshine Summer",
+          "credit": "作編曲：上月幻夜 / 歌：らいね"
+        },
+        {
+          "title": "恋するラブレター",
+          "credit": "作編曲：やまみのり / 歌：星名優子"
+        },
+        {
+          "title": "ミライノベーション・コイドロイド",
+          "credit": "作編曲：塚越雄一朗（NanosizeMir） / 歌：ちな"
+        },
+        {
+          "title": "四次元彼女",
+          "credit": "作編曲：ニゴロウ / 歌：ほのか＆らいね"
+        }
+      ],
+      "staff": [
+        {
+          "role": "Produce",
+          "name": "PlasticGarden*"
+        },
+        {
+          "role": "Lyrics",
+          "name": "らいね"
+        },
+        {
+          "role": "Compose & Arrange",
+          "name": "しの(Tr.01)\nAintops (Tr.02)\nニゴロウ (Tr.03，07)\n 上月幻夜 (Tr.04)\nやまみのり (Tr.05)\n塚越雄一朗（NanosizeMir） (Tr.06)"
+        },
+        {
+          "role": "Vocal",
+          "name": "ほのか (Tr.01, 07)\n小鳥遊まこ(Tr.02)\nくろねこ (Tr.03)\nらいね (Tr.04，07)\n星名優子 (Tr.05)\nちな (Tr.06)"
+        },
+        {
+          "role": "Illust",
+          "name": "うみのみず"
+        },
+        {
+          "role": "Design",
+          "name": "ひよ"
+        },
+        {
+          "role": "Mastering",
+          "name": "ニゴロウ"
+        },
+        {
+          "role": "Web",
+          "name": "らいね"
+        },
+        {
+          "role": "Recording Engineer",
+          "name": "くど / 大原薫"
+        },
+        {
+          "role": "Recording",
+          "name": "PixelbeeStudio"
+        }
+      ]
     }
   ],
   "other": [
