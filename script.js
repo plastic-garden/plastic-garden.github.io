@@ -2,6 +2,7 @@
 const $ = (id) => document.getElementById(id);
 const LYRICS_VISIBLE_COUNT = 5;
 const OTHER_VISIBLE_COUNT = 5;
+const INITIAL_YOUTUBE_COUNT = 5;
 const str = (value) => typeof value === "string" ? value.trim() : "";
 function el(tag, className, value) {
   const node = document.createElement(tag);
@@ -43,28 +44,35 @@ function youtubePlaylistId(value) {
   const id = url.searchParams.get("list") || "";
   return /^[A-Za-z0-9_-]{2,150}$/.test(id) ? id : "";
 }
-function video(id, title, playlist = false) {
+function video(id, title, playlist = false, connectInitially = false) {
   const wrapper = el("div", "video");
   wrapper.dataset.videoId = id;
   wrapper.dataset.playlist = String(playlist);
   wrapper.dataset.videoTitle = title;
+  function connect(autoplay) {
+    const frame = el("iframe");
+    frame.title = title + " — YouTube";
+    frame.loading = "eager";
+    const autoplayParam = autoplay ? "1" : "0";
+    frame.src = playlist
+      ? "https://www.youtube-nocookie.com/embed/videoseries?listType=playlist&list=" + encodeURIComponent(id) + "&autoplay=" + autoplayParam
+      : "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=" + autoplayParam;
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    wrapper.replaceChildren(frame);
+    if (autoplay) frame.focus();
+  }
+  if (connectInitially) {
+    connect(false);
+    return wrapper;
+  }
   const button = el("button");
   button.type = "button";
   button.setAttribute("aria-label", title + " をYouTubeで再生");
   const icon = el("span", "play"); icon.setAttribute("aria-hidden", "true");
   button.append(icon, el("span", "", playlist ? "YouTube アルバム・再生リストを再生" : "YouTube 動画を再生"), el("small", "", "クリックするとYouTubeに接続します"));
-  button.addEventListener("click", () => {
-    const frame = el("iframe");
-    frame.title = title + " — YouTube";
-    frame.src = playlist
-      ? "https://www.youtube-nocookie.com/embed/videoseries?listType=playlist&list=" + encodeURIComponent(id) + "&autoplay=1"
-      : "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
-    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    wrapper.replaceChildren(frame);
-    frame.focus();
-  });
+  button.addEventListener("click", () => connect(true));
   wrapper.append(button);
   return wrapper;
 }
@@ -128,7 +136,9 @@ function renderWorks(target, items) {
     if (str(item.description)) article.append(el("p","description",str(item.description)));
     const playlist = youtubePlaylistId(item.youtube);
     const id = playlist || youtubeId(item.youtube);
-    if (id) article.append(video(id,str(item.title),Boolean(playlist)));
+    const connectInitially = (target === "lyrics" || target === "releases")
+      && index < INITIAL_YOUTUBE_COUNT && index < visibleCount;
+    if (id) article.append(video(id,str(item.title),Boolean(playlist),connectInitially));
     const links = el("div","links");
     if (playlist) links.append(link("YouTube（アルバム・再生リスト）", "https://www.youtube.com/playlist?list=" + encodeURIComponent(playlist)));
     else if (id) links.append(link("YouTube", "https://www.youtube.com/watch?v=" + id));
@@ -265,12 +275,15 @@ if ("ResizeObserver" in window) {
   const headerObserver = new ResizeObserver(scheduleFloatingControls);
   headerObserver.observe($("top"));
 }
-backToTop.addEventListener("click", event => {
+function returnToTop(event) {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   $("top").focus({preventScroll:true});
   // Remove an old section hash without adding an unnecessary history entry.
   if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
   window.scrollTo({top:0, behavior:reduced.matches ? "instant" : "smooth"});
-});
+}
+backToTop.addEventListener("click", returnToTop);
+const fixedHome = document.querySelector(".fixed-home");
+if (fixedHome) fixedHome.addEventListener("click", returnToTop);
 syncFloatingControls();
