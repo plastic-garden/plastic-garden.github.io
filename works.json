@@ -315,10 +315,78 @@
   ],
   "releases": [
     {
+      "title": "美獣－bijou－",
+      "date": "2019-12-31",
+      "circle": "ビューティー・カルテット",
+      "boothUrl": "https://plasticgarden.booth.pm/items/1869823",
+      "youtube": "https://www.youtube.com/watch?v=dc_XMaL0eLM",
+      "tracks": [
+        {
+          "title": "美獣・萬carat*～ビューティーカルテットのテーマ～",
+          "credit": "作編曲：99 / 歌：ビューティーカルテット feat. MC Tsukagoshi"
+        },
+        {
+          "title": "アトラクション・ラブ",
+          "credit": "作編曲：烏丸友吾（うたたねりんご） / 歌：ラブ・ビューティー"
+        },
+        {
+          "title": "ネイキッド・フレンズ",
+          "credit": "作編曲：美獣兄貴 / 歌：フレンズ・ビューティー"
+        },
+        {
+          "title": "TT・トゥルー",
+          "credit": "作編曲：ねぎとろ / 歌：トゥルー・ビューティー"
+        },
+        {
+          "title": "クレイジー・クレバー",
+          "credit": "作編曲：かそかそ（Prismagic） / 歌：クレバー・ビューティー"
+        },
+        {
+          "title": "Free Wife=\"I\"",
+          "credit": "作編曲：七誌 / 歌：ビューティーカルテット"
+        },
+        {
+          "title": "つかもうぜ！ゴールデンボール～やさしくね～",
+          "credit": "作編曲：塚越雄一朗（NanosizeMir） / 歌：ビューティーカルテット with Sexy Voicy Guy達"
+        }
+      ],
+      "staff": [
+        {
+          "role": "Produce",
+          "name": "ビューティーカルテット"
+        },
+        {
+          "role": "Lyrics",
+          "name": "L＆C.B"
+        },
+        {
+          "role": "Compose & Arrange",
+          "name": "99(Tr.01)\n烏丸友吾（うたたねりんご） (Tr.07)\n美獣兄貴 (Tr.03)\nねぎとろ (Tr.04)\nかそかそ（Prismagic） (Tr.05)\n七誌 (Tr.06)\n塚越雄一朗（NanosizeMir） (Tr.07)"
+        },
+        {
+          "role": "Vocal",
+          "name": "らいね (Tr.01, 07)\n仲村芽衣子 (Gift/Adresse) (Tr.02)\n雨宮ゆりの (Tr.03)\nちな (Tr.04)\nブルーマウンテン ピュア子 (Tr.05)\nほのか (Tr.06, 07)\nAll Vocal Tr.02 Gaya"
+        },
+        {
+          "role": "Mastering",
+          "name": "99"
+        },
+        {
+          "role": "Movie",
+          "name": "Hisp"
+        },
+        {
+          "role": "Sexy Voicy Guy達",
+          "name": "99、烏丸友吾（うたたねりんご）、美獣兄貴、ねぎとろ、かそかそ（Prismagic）、塚越雄一朗（NanosizeMir）、Hisp"
+        }
+      ]
+    },
+    {
       "title": "Parallel Honey2～キミと奏でる愛のウタ♡～",
       "date": "2018-04-29",
       "circle": "PlasticGarden*",
       "boothUrl": "https://plasticgarden.booth.pm/items/886715",
+      "youtube": "https://www.youtube.com/embed/RzRnMuy30hE",
       "tracks": [
         {
           "title": "†リリスの黙示録†における幸福論のススメ",
@@ -422,8 +490,8 @@
       "credit": "特設サイト制作",
       "description": "仲村芽衣子10周年記念",
       "youtube": "",
-      "url": "https://nakamurameiko.net/10th/",
-      "urlLabel": "特設サイト",
+      "url": "",
+      "urlLabel": "",
       "links": []
     },
     {
