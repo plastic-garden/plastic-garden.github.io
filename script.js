@@ -1,6 +1,7 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
 const LYRICS_VISIBLE_COUNT = 5;
+const OTHER_VISIBLE_COUNT = 5;
 const str = (value) => typeof value === "string" ? value.trim() : "";
 function el(tag, className, value) {
   const node = document.createElement(tag);
@@ -67,20 +68,58 @@ function video(id, title, playlist = false) {
   wrapper.append(button);
   return wrapper;
 }
+function renderReleaseDetails(article, item) {
+  const tracks = (Array.isArray(item.tracks) ? item.tracks : [])
+    .map(track => typeof track === "string" ? {title: track} : track)
+    .filter(track => track && str(track.title));
+  const staff = (Array.isArray(item.staff) ? item.staff : [])
+    .map(person => typeof person === "string" ? {name: person} : person)
+    .filter(person => person && str(person.name));
+  if (!tracks.length && !staff.length) return;
+  const group = el("div", "release-details");
+  if (tracks.length) {
+    const disclosure = el("details");
+    disclosure.append(el("summary", "", "Track List（" + tracks.length + "曲）"));
+    const list = el("ol", "track-list");
+    for (const track of tracks) {
+      const row = el("li");
+      row.append(el("span", "track-title", str(track.title)));
+      if (str(track.credit)) row.append(el("span", "track-credit", str(track.credit)));
+      list.append(row);
+    }
+    disclosure.append(list);
+    group.append(disclosure);
+  }
+  if (staff.length) {
+    const disclosure = el("details");
+    disclosure.append(el("summary", "", "Staff"));
+    const list = el("ul", "staff-list");
+    for (const person of staff) {
+      const row = el("li");
+      if (str(person.role)) row.append(el("span", "staff-role", str(person.role)));
+      row.append(el("span", "staff-name", str(person.name)));
+      list.append(row);
+    }
+    disclosure.append(list);
+    group.append(disclosure);
+  }
+  article.append(group);
+}
 function renderWorks(target, items) {
   const container = $(target);
   container.replaceChildren();
   const sorted = (Array.isArray(items) ? items : []).filter(item => item && str(item.title))
     .sort((a,b) => str(b.date).localeCompare(str(a.date)));
   if (!sorted.length) { container.append(el("p","notice","掲載作品は準備中です。")); return; }
-  const hasMore = target === "lyrics" && sorted.length > LYRICS_VISIBLE_COUNT;
+  const visibleCount = target === "lyrics" ? LYRICS_VISIBLE_COUNT : target === "other" ? OTHER_VISIBLE_COUNT : Infinity;
+  const hasMore = sorted.length > visibleCount;
   const older = hasMore ? el("div", "older-works") : null;
-  if (older) { older.id = "lyrics-older"; older.hidden = true; }
+  if (older) { older.id = target + "-older"; older.hidden = true; }
   for (const [index, item] of sorted.entries()) {
     const article = el("article","work");
     if (str(item.date)) {
       const date = el("time","",str(item.date).replaceAll("-", "."));
-      if (/^\d{4}-\d{2}-\d{2}$/.test(item.date)) date.dateTime = item.date;
+      if (/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(item.date)) date.dateTime = item.date;
       article.append(date);
     }
     article.append(el("h3","",str(item.title)));
@@ -93,17 +132,22 @@ function renderWorks(target, items) {
     const links = el("div","links");
     if (playlist) links.append(link("YouTube（アルバム・再生リスト）", "https://www.youtube.com/playlist?list=" + encodeURIComponent(playlist)));
     else if (id) links.append(link("YouTube", "https://www.youtube.com/watch?v=" + id));
+    if (target === "releases") {
+      const booth = link("BOOTHで購入", item.boothUrl);
+      if (booth) { booth.className = "purchase-link"; links.prepend(booth); }
+    }
     const primary = link(str(item.urlLabel) || "作品公式サイト",item.url);
     if (primary) links.append(primary);
     if (Array.isArray(item.links)) for (const itemLink of item.links) {
       const a = itemLink && link(str(itemLink.label) || "作品詳細",itemLink.url); if (a) links.append(a);
     }
     if (links.childElementCount) article.append(links);
-    const destination = older && index >= LYRICS_VISIBLE_COUNT ? older : container;
+    if (target === "releases") renderReleaseDetails(article, item);
+    const destination = older && index >= visibleCount ? older : container;
     destination.append(article);
   }
   if (older) {
-    const remaining = sorted.length - LYRICS_VISIBLE_COUNT;
+    const remaining = sorted.length - visibleCount;
     const controls = el("div", "more-controls");
     const toggle = el("button", "more-toggle");
     toggle.type = "button";
@@ -180,9 +224,10 @@ async function readJson(name) {
 }
 readJson("works.json").then(data => {
   renderWorks("lyrics",data.lyrics);
+  renderWorks("releases",data.releases);
   renderWorks("other",data.other);
 }).catch(() => {
-  for (const id of ["lyrics","other"]) $(id).replaceChildren(el("p","notice","作品情報を読み込めませんでした。再読み込みしてください。"));
+  for (const id of ["lyrics","releases","other"]) $(id).replaceChildren(el("p","notice","作品情報を読み込めませんでした。再読み込みしてください。"));
 });
 readJson("profile.json").then(renderProfile).catch(() => {});
 const flower = document.querySelector(".flower-toggle");

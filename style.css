@@ -9,7 +9,7 @@
 body { margin:0; border-top:5px solid var(--mint); overflow-wrap:anywhere; }
 a { color:var(--link); text-decoration-thickness:1px; text-underline-offset:4px; }
 a:hover { text-decoration:none; }
-a:focus-visible,button:focus-visible { outline:2px solid var(--link); outline-offset:5px; }
+a:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid var(--link); outline-offset:5px; }
 button { font:inherit; }
 .site-header, main { width:min(720px, calc(100% - 64px)); margin-inline:auto; }
 .site-header { position:relative; padding:65px 0 58px; }
@@ -67,6 +67,23 @@ button { font:inherit; }
 .email-note { font-size:.75rem; color:var(--muted); }
 footer { display:flex; align-items:center; flex-direction:column; gap:10px; background:var(--pale); padding:28px 20px 32px; color:var(--muted); font-size:.75rem; }
 #other .work h3 { font-size:1.08rem; }
+/* Discography: optional details and purchase link. */
+.release-details { margin-top:16px; border-top:1px solid var(--line); }
+.release-details details { border-bottom:1px solid var(--line); }
+.release-details summary { padding:9px 3px; cursor:pointer; color:var(--link); font-size:.84rem; font-weight:500; min-height:44px; }
+.release-details summary:hover { background:var(--pale); }
+.track-list, .staff-list { margin:0 0 13px; font-size:.85rem; }
+.track-list { padding-left:2.3em; }
+.track-list li { padding:5px 0 5px 5px; }
+.track-list li::marker { color:var(--muted); font-variant-numeric:tabular-nums; }
+.track-credit { display:block; font-size:.77rem; color:var(--muted); white-space:pre-line; }
+.staff-list { padding-left:3px; list-style:none; }
+.staff-list li { display:grid; grid-template-columns:minmax(0, 9.5em) minmax(0,1fr); gap:4px 12px; padding:5px 0; }
+.staff-role { color:var(--muted); font-size:.78rem; }
+.staff-name { white-space:pre-line; }
+.staff-list li > .staff-name:first-child { grid-column:1/-1; }
+.links .purchase-link { padding:5px 13px; background:var(--pale); border:1px solid #a6d9c8; text-decoration:none; font-weight:500; align-self:center; }
+.links .purchase-link:hover { background:var(--mint); }
 @media(max-width:600px) {
   .site-header, main { width:calc(100% - 44px); }
   .site-header { padding:48px 0 43px; }
@@ -76,6 +93,10 @@ footer { display:flex; align-items:center; flex-direction:column; gap:10px; back
   .tagline { margin-top:16px; }
   .intro { margin-top:20px; }
   .site-nav { margin-top:20px; }
+  .site-nav ul { gap:2px 0; }
+  .site-nav a { padding:8px 10px; font-size:.8rem; }
+  .site-nav li:not(:first-child)::before { display:none; }
+  .staff-list li { grid-template-columns:minmax(0,7.5em) minmax(0,1fr); }
   .section-heading h2 { font-size:1.55rem; }
   .work { padding:19px 0 22px; }
   .work h3 { font-size:1.16rem; }
